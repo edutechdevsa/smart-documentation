@@ -3,1420 +3,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#073C32">
+<meta name="theme-color" content="#052E26">
 <meta name="description" content="منصة التوثيق الذكي — خدمات رقمية للتوثيق والتقارير والشهادات والإعلانات">
 <title>منصة التوثيق الذكي</title>
-
 <style>
-:root{
-  --forest:#073C32;
-  --forest2:#0B5142;
-  --forest3:#126B55;
-  --mint:#EAF4F0;
-  --ivory:#FBFAF7;
-  --gold:#B8923B;
-  --gold2:#D1B15B;
-  --ink:#102D27;
-  --muted:#71817B;
-  --line:#DCE8E2;
-  --white:#fff;
-  --shadow:0 30px 90px rgba(7,60,50,.14);
-  --shadow2:0 16px 42px rgba(7,60,50,.10);
-}
+:root{--forest:#073C32;--f2:#0B5142;--f3:#126B55;--mint:#EAF4F0;--bg:#F7F6F1;--card:#fff;--gold:#B8923B;--gold2:#D9BC6A;--ink:#102D27;--muted:#62756E;--line:#DCE8E2;--chip:#F1F6F3;--sh:0 30px 80px rgba(7,60,50,.14)}
+@media(prefers-color-scheme:dark){:root{--forest:#CDEBDD;--mint:#10241F;--bg:#07140F;--card:#0E201A;--ink:#E7F2ED;--muted:#97ADA5;--line:#1E3A31;--chip:#13291F;--sh:0 30px 80px rgba(0,0,0,.5)}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  min-height:100vh;color:var(--ink);
-  font-family:"Tahoma","Arial",sans-serif;
-  background:
-    linear-gradient(135deg,rgba(184,146,59,.10),transparent 28%),
-    radial-gradient(circle at 0 100%,rgba(18,107,85,.10),transparent 30%),
-    var(--ivory);
-}
-button,input{font:inherit}
-a{text-decoration:none;color:inherit}
-.outerWrap{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:30px 16px 60px}
-.main-card{
-  position:relative;width:min(100%,760px);overflow:hidden;
-  border:1px solid rgba(7,60,50,.12);border-radius:32px;
-  background:rgba(255,255,255,.94);box-shadow:var(--shadow);
-}
-.main-card:before{
-  content:"";position:absolute;inset:0 0 auto;height:5px;
-  background:linear-gradient(90deg,var(--gold),var(--forest),var(--gold));
-}
-#page1,#page2{padding:34px}
-.page-header{text-align:center;padding:8px 10px 22px}
-.brand-mark{
-  width:82px;height:82px;margin:0 auto 16px;display:grid;place-items:center;
-  border-radius:26px;background:linear-gradient(145deg,var(--forest2),var(--forest));
-  border:1px solid rgba(184,146,59,.62);
-  box-shadow:0 18px 36px rgba(7,60,50,.20),inset 0 1px rgba(255,255,255,.20);
-}
-.brand-mark svg{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.eyebrow{font-size:10px;font-weight:900;letter-spacing:1.2px;color:var(--gold);margin-bottom:7px}
-.main-title{font-size:35px;line-height:1.35;font-weight:900;color:var(--forest);letter-spacing:-.6px}
-.subtitle{max-width:610px;margin:9px auto 0;color:var(--muted);font-size:13px;line-height:2}
-.gold-line{width:90px;height:3px;margin:16px auto 0;border-radius:99px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.release-link{display:block;margin-bottom:20px}
-.ticker{
-  min-height:52px;display:flex;align-items:center;gap:12px;padding:8px 13px;
-  border:1px solid rgba(184,146,59,.28);border-radius:16px;
-  background:linear-gradient(135deg,#fffdf7,#f5faf7);box-shadow:0 7px 20px rgba(7,60,50,.06)
-}
-.release-link:hover .ticker{border-color:rgba(184,146,59,.55);transform:translateY(-1px)}
-.ticker-badge{padding:6px 10px;border-radius:99px;background:var(--gold);color:#fff;font-size:9px;font-weight:900}
-.ticker-text{font-size:11.5px;font-weight:800;color:var(--forest2);line-height:1.7}
-.ticker-arrow{margin-right:auto;color:var(--gold);font-size:18px}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.stat-card{padding:15px 8px 13px;text-align:center;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fff,var(--mint));transition:.2s}
-.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2);border-color:rgba(184,146,59,.35)}
-.stat-icon{width:38px;height:38px;margin:0 auto 8px;display:grid;place-items:center;border-radius:12px;background:#fff;border:1px solid var(--line)}
-.stat-icon svg{width:19px;height:19px;fill:none;stroke:var(--forest3);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.stat-label{font-size:9.5px;color:var(--muted);font-weight:800}
-.stat-value{margin-top:4px;font-size:16px;color:var(--forest);font-weight:900}
-.updated{margin:5px 3px 14px;text-align:right;font-size:9px;color:#8B9893}
-.updated b{color:var(--gold)}
-.login-panel{
-  padding:18px;border-radius:21px;border:1px solid rgba(7,60,50,.13);
-  background:linear-gradient(145deg,#f9fcfa,#fff);box-shadow:0 9px 24px rgba(7,60,50,.05)
-}
-.login-label{display:block;margin-bottom:8px;font-size:12px;color:var(--forest);font-weight:900}
-#passInput{width:100%;height:51px;border:1px solid #CBDAD4;border-radius:14px;outline:0;text-align:center;color:var(--forest);background:#fff;font-size:16px}
-#passInput:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,146,59,.12)}
-.login-btn{
-  width:100%;min-height:59px;margin-top:12px;border:0;border-radius:16px;
-  cursor:pointer;color:#fff;font-size:16px;font-weight:900;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  background:linear-gradient(135deg,var(--forest3),var(--forest));
-  box-shadow:0 14px 28px rgba(7,60,50,.20);transition:.2s
-}
-.login-btn-icon{
-  width:32px;height:32px;display:grid;place-items:center;
-  border-radius:10px;background:rgba(255,255,255,.14);
-  flex:0 0 auto;
-}
-.login-btn-icon svg{
-  width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;
-  stroke-linecap:round;stroke-linejoin:round;
-}
-.login-btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(7,60,50,.22)}
-#msg{min-height:18px;margin-top:9px;text-align:center;font-size:11px;font-weight:800}
-.info-box{margin-top:13px;padding:15px 16px;border:1px solid var(--line);border-radius:20px;background:#fff}
-.info-title{display:flex;align-items:center;gap:9px;margin-bottom:9px;color:var(--forest);font-size:12.5px;font-weight:900}
-.info-title-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#F7F0DD;color:var(--gold)}
-.steps{display:grid;gap:6px}
-.list-row{display:flex;align-items:center;gap:10px;padding:7px 10px;min-height:42px;border-radius:12px;background:#F6FAF8;color:#53665F;font-size:11.5px;line-height:1.45}
-.step-number{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--forest3);font-size:9px;font-weight:900}
-.contact-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
-.contact-btn{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;color:#fff;font-size:10.5px;font-weight:900;transition:.2s}
-.contact-btn:hover,.support-btn:hover{transform:translateY(-2px)}
-.whatsapp{background:linear-gradient(135deg,#22c967,#159c4d)}
-.telegram{background:linear-gradient(135deg,#2b9ceb,#1875c4)}
-.contact-icon,.support-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.14)}
-.contact-icon svg,.support-icon svg{width:17px;height:17px;fill:#fff}
+body{min-height:100vh;color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);position:relative;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:0;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+body:before{width:420px;height:420px;background:rgba(184,146,59,.28);top:-120px;left:-100px}
+body:after{width:480px;height:480px;background:rgba(18,107,85,.30);bottom:-160px;right:-120px}
+button,input{font:inherit}a{text-decoration:none;color:inherit}
+.wrap{position:relative;z-index:1;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:28px 14px 50px}
+.card{width:min(100%,820px);background:var(--card);border:1px solid var(--line);border-radius:30px;box-shadow:var(--sh);overflow:hidden;position:relative;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hero{position:relative;padding:38px 28px 30px;text-align:center;color:#fff;background:radial-gradient(circle at 85% 0,rgba(217,188,106,.28),transparent 45%),linear-gradient(150deg,#0F6A55,#052E26 70%)}
+.hero:after{content:"";position:absolute;inset:0;opacity:.07;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:18px 18px}
+.hero>*{position:relative;z-index:1}
+.logo{width:78px;height:78px;margin:0 auto 14px;display:grid;place-items:center;border-radius:24px;background:rgba(255,255,255,.1);border:1px solid rgba(217,188,106,.7);backdrop-filter:blur(6px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.logo svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:2px;color:var(--gold2);margin-bottom:6px}
+h1{font-size:clamp(24px,5.5vw,36px);font-weight:900;line-height:1.35}
+.sub{max-width:560px;margin:8px auto 0;font-size:13px;line-height:2;color:rgba(255,255,255,.78)}
+.body{padding:24px 26px 28px}
+.ticker{display:flex;align-items:center;gap:11px;padding:10px 14px;margin-bottom:18px;border-radius:16px;border:1px solid rgba(184,146,59,.35);background:linear-gradient(135deg,rgba(184,146,59,.10),var(--chip));transition:.2s}
+.ticker:hover{transform:translateY(-2px);border-color:var(--gold)}
+.badge{padding:5px 11px;border-radius:99px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-size:10px;font-weight:900;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(184,146,59,.18)}}
+.ticker b{font-size:12.5px;font-weight:800;color:var(--forest);flex:1}
+.ticker i{color:var(--gold);font-style:normal;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{padding:14px 6px;text-align:center;border-radius:18px;border:1px solid var(--line);background:var(--chip);transition:.2s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(184,146,59,.5)}
+.stat svg{width:20px;height:20px;fill:none;stroke:var(--f3);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stat small{display:block;margin-top:4px;font-size:10px;color:var(--muted);font-weight:700}
+.stat strong{display:block;margin-top:2px;font-size:20px;color:var(--forest);font-weight:900}
+.upd{margin:8px 4px 16px;font-size:10px;color:var(--muted)}.upd b{color:var(--gold)}
+.login{padding:18px;border-radius:22px;border:1px solid var(--line);background:var(--chip)}
+.login label{display:block;margin-bottom:9px;font-size:12.5px;font-weight:900;color:var(--forest)}
+#passInput{width:100%;height:52px;border:1px solid var(--line);border-radius:14px;outline:0;text-align:center;font-size:18px;letter-spacing:6px;color:var(--ink);background:var(--card)}
+#passInput:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,146,59,.15)}
+.btn{width:100%;min-height:58px;margin-top:12px;border:0;border-radius:16px;cursor:pointer;color:#fff;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--f3),#073C32);box-shadow:0 14px 28px rgba(7,60,50,.25);transition:.2s;position:relative;overflow:hidden}
+.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.2),transparent 70%);transform:translateX(120%);transition:.6s}
+.btn:hover:before{transform:translateX(-120%)}.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#msg{min-height:18px;margin-top:9px;text-align:center;font-size:12px;font-weight:800}
+.how{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:20px}
+.how h3{font-size:13px;color:var(--forest);margin-bottom:12px;font-weight:900}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative}
+.step{text-align:center;padding:10px 6px;border-radius:14px;background:var(--chip);font-size:11px;line-height:1.6;color:var(--muted);font-weight:700}
+.step em{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 7px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-style:normal;font-size:11px;font-weight:900}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.c{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;color:#fff;font-size:12px;font-weight:900;transition:.2s}
+.c:hover{transform:translateY(-2px)}.c svg{width:18px;height:18px;fill:#fff}
+.wa{background:linear-gradient(135deg,#22c967,#159c4d)}.tg{background:linear-gradient(135deg,#2b9ceb,#1875c4)}
 #page2{display:none}
-.services-header{
-  text-align:center;
-  padding:2px 8px 13px;
-}
-.services-icon{
-  display:none;
-}
-.services-title{
-  font-size:14px;
-  line-height:1.5;
-  color:#5F746D;
-  font-weight:900;
-  letter-spacing:.15px;
-}
-.services-sub{
-  margin-top:3px;
-  color:#91A09B;
-  font-size:9.5px;
-  line-height:1.7;
-}
-/* إخفاء زر العودة في جميع الصفحات بشكل افتراضي */
-.top-back {
-  display: none !important;
-}
-
-/* إظهاره وتنسيقه حصرياً داخل الصفحة الثانية */
-#page2 .top-back {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 46px;
-  margin: 16px 0 12px;
-  padding: 0 13px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
-  color: var(--forest3);
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 900;
-  box-shadow: 0 5px 14px rgba(7,60,50,.04);
-  transition: .2s;
-}
-
-#page2 .top-back:hover {
-  background: var(--forest);
-  color: #fff;
-  border-color: var(--forest);
-}
-.top-back .back-icon{
-  width:30px;height:30px;display:grid;place-items:center;
-  border-radius:9px;background:#F2F7F4;
-  flex:0 0 auto;
-}
-.top-back .back-icon svg{
-  width:17px;height:17px;fill:none;stroke:currentColor;
-  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
-}
-.top-back:hover .back-icon{
-  background:rgba(255,255,255,.14);
-}
-.svcGrid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-}
-.svc{
-  position:relative;
-  min-height:86px;
-  overflow:hidden;
-  padding:12px 12px;
-  display:grid;
-  grid-template-columns:43px minmax(0,1fr) 29px;
-  grid-template-areas:"icon text arrow";
-  direction:ltr;
-  align-items:center;
-  gap:8px;
-  border:1px solid #D6E5DF;
-  border-radius:13px;
-  background:linear-gradient(135deg,#fff 0%,#fbfdfc 100%);
-  box-shadow:0 6px 18px rgba(7,60,50,.045);
-  cursor:pointer;
-  transition:transform .2s,border-color .2s,box-shadow .2s,background .2s;
-}
-.svc:hover{
-  transform:translateY(-2px);
-  border-color:rgba(184,146,59,.55);
-  box-shadow:0 12px 26px rgba(7,60,50,.10);
-}
-.svcIcon{
-  grid-area:icon;
-  width:40px;
-  height:40px;
-  margin:0;
-  display:grid;
-  place-items:center;
-  border-radius:11px;
-  background:linear-gradient(145deg,#0C594A,#073C32);
-  border:1px solid rgba(184,146,59,.25);
-  color:#fff;
-  box-shadow:inset 0 1px rgba(255,255,255,.12);
-}
-.svcIcon svg{
-  width:19px;
-  height:19px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.65;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.svcText{
-  grid-area:text;
-  direction:rtl;
-  min-width:0;
-  text-align:right;
-  padding-inline:2px;
-}
-.svcName{
-  white-space:normal;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-.svcName{
-  font-size:13px;
-  color:var(--forest);
-  font-weight:900;
-  line-height:1.45;
-}
-.svcDesc{
-  min-height:0;
-  margin-top:3px;
-  color:#5F746D;
-  font-size:10.5px;
-  line-height:1.5;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.svcArrow{
-  grid-area:arrow;
-  width:29px;
-  height:29px;
-  display:grid;
-  place-items:center;
-  justify-self:end;
-  border:1px solid #CFE0D9;
-  border-radius:50%;
-  color:var(--forest3);
-  font-size:14px;
-  line-height:1;
-  transition:.2s;
-}
-.svc:hover .svcArrow{
-  background:var(--gold);
-  color:#fff;
-  border-color:var(--gold);
-}
-.svcNumber{
-  position:absolute;
-  top:8px;
-  right:8px;
-  padding:2px 6px;
-  border-radius:99px;
-  background:#F8F1DE;
-  color:#9B7628;
-  font-size:7.5px;
-  font-weight:900;
-  direction:ltr;
-}
-.svcMeta{
-  display:none;
-}
-.svc.soon{
-  cursor:default;
-  background:linear-gradient(135deg,#FAFCFB,#F4F8F6);
-}
-.svc.soon:hover{
-  transform:none;
-  border-color:#D6E5DF;
-  box-shadow:0 6px 18px rgba(7,60,50,.045);
-}
-.svc.soon .svcIcon{
-  background:linear-gradient(145deg,#56786F,#355D53);
-}
-.svc.soon .svcArrow{
-  color:#A5B2AD;
-  border-color:#DCE7E2;
-}
-.svc.soon .svcArrow::after{
-  content:"";
-}
-.svcFooter{margin-top:14px}
-.support-btn{
-  width:100%;
-  min-height:43px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  border-radius:12px;
-  background:linear-gradient(135deg,#22c967,#159c4d);
-  color:#fff;
-  font-size:10.5px;
-  font-weight:900;
-  box-shadow:0 9px 20px rgba(22,157,78,.14);
-  transition:.2s;
-}
-.page-footer{
-  text-align:center;
-  margin-top:15px;
-  padding-top:11px;
-  border-top:1px solid #EDF2EF;
-}
-.footer-brand {
-  font-size: 13px; /* تم تكبيره بدلاً من 11px */
-  color: var(--forest);
-  font-weight: 900;
-}
-
-.footer-text {
-  margin-top: 4px;
-  font-size: 11.5px; /* تم تكبيره بدلاً من 10px */
-  color: #4D615A; /* تم تغميق اللون قليلاً للوضوح */
-  line-height: 1.7;
-}
-
-@media (max-width:599px){
-  .outerWrap{align-items:flex-start;padding:13px 8px 25px}
-  .main-card{border-radius:23px}
-  #page1,#page2{padding:19px 13px}
-  .brand-mark{width:62px;height:62px;border-radius:19px;margin-bottom:11px}
-  .brand-mark svg{width:31px;height:31px}
-  .eyebrow{font-size:8.5px}
-  .main-title{font-size:22px}
-  .subtitle{font-size:10px}
-  .ticker{min-height:48px;padding:8px 9px}
-  .ticker-text{font-size:9px}
-  .ticker-badge{font-size:8px;padding:5px 7px}
-  .stats-grid{gap:6px}
-  .stat-card{padding:9px 4px;border-radius:14px}
-  .stat-icon{width:30px;height:30px;border-radius:9px}
-  .stat-icon svg{width:15px;height:15px}
-  .stat-label{font-size:7.7px}
-  .stat-value{font-size:11px}
-  .updated{font-size:8px;margin-bottom:12px}
-  .login-panel{padding:13px;border-radius:17px}
-  .login-label{font-size:10px}
-  #passInput{height:46px}
-  .login-btn{min-height:51px;font-size:13.5px;border-radius:14px}
-  .login-btn-icon{width:29px;height:29px;border-radius:9px}
-  .login-btn-icon svg{width:17px;height:17px}
-  .info-box{padding:12px 11px;border-radius:17px}
-  .list-row{font-size:9.5px;padding:7px 8px;min-height:38px}
-  .contact-btn{min-height:43px;font-size:9px}
-  .services-icon{display:none}
-  .services-title{font-size:14px} /* تكبير عنوان أعلى الصفحة */
-  .services-sub{font-size:10px}   /* تكبير الوصف الفرعي لأعلى الصفحة */
-  .top-back{min-height:42px;font-size:10.5px}
-  .top-back .back-icon{width:28px;height:28px;border-radius:8px}
-  .top-back .back-icon svg{width:16px;height:16px}
-
-  /* --- التعديلات المحدثة لبطاقات الخدمات للجوال --- */
-  .svcGrid{grid-template-columns:1fr;gap:11px}
-  .svc{
-    min-height:84px;
-    padding:12px 12px;
-    grid-template-columns:42px minmax(0,1fr) 28px;
-    gap:10px;
-    border-radius:14px;
-    align-items:center;
-  }
-  .svcIcon{width:42px;height:42px;border-radius:12px}
-  .svcIcon svg{width:22px;height:22px}
-  .svcName{
-    font-size:15px; /* تم تكبير العنوان من 11.5px إلى 15px */
-    font-weight:900;
-    line-height:1.3;
-  }
-  .svcDesc{
-    font-size:13px; /* تم تكبير الوصف من 9.5px إلى 13px */
-    color:#3D4F48;
-    margin-top:4px;
-    line-height:1.4;
-    white-space:normal; /* يسمح بالتفاف الوصف بوضوح */
-    overflow:visible;
-    text-overflow:clip;
-  }
-  .svcArrow{width:28px;height:28px;font-size:14px}
-  .svcNumber{top:6px;right:8px;font-size:8.5px}
-  .svcFooter{margin-top:14px}
-  .support-btn{min-height:44px;font-size:11px}
-}
-
-@media (max-width:360px){
-  .main-title{font-size:19px}
-  .svcName{font-size:14px} /* تم تكبيره من 10.3px إلى 14px للشاشات الصغيرة جداً */
-  .svcDesc{font-size:12px} /* تم تكبيره من 7.7px إلى 12px */
-}
-
-@media (min-width:900px){
-  .outerWrap{padding:52px 28px 72px}
-  #page1,#page2{padding:38px}
-  .main-title{font-size:38px}
-  .subtitle{font-size:14px}
-}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.back{flex:0 0 auto;height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--f3);font-size:12px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.2s}
+.back:hover{background:var(--f3);color:#fff}.back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.search{flex:1;height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);outline:0;font-size:13px}
+.search:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;transition:.2s}
+.chip.on{background:linear-gradient(135deg,var(--f3),#073C32);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.svc{position:relative;display:flex;align-items:center;gap:13px;padding:14px;min-height:92px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:.25s;animation:in .4s both}
+.svc:hover,.svc:focus-visible{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 30px rgba(7,60,50,.13);outline:0}
+.ic{flex:0 0 auto;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#0F6A55,#073C32);box-shadow:inset 0 1px rgba(255,255,255,.18)}
+.ic svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tx{flex:1;min-width:0}.tx b{display:block;font-size:14px;font-weight:900;color:var(--forest);line-height:1.5}
+.tx span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.no{position:absolute;top:9px;left:12px;font-size:10px;font-weight:900;color:var(--gold);direction:ltr}
+.ar{flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--f3);transition:.2s}
+.svc:hover .ar{background:var(--gold);color:#fff;border-color:var(--gold)}
+.empty{display:none;text-align:center;padding:30px;color:var(--muted);font-size:13px}
+.support{margin-top:16px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;color:#fff;font-weight:900;font-size:13px;background:linear-gradient(135deg,#22c967,#159c4d);box-shadow:0 10px 22px rgba(22,157,78,.18);transition:.2s}
+.support:hover{transform:translateY(-2px)}.support svg{width:18px;height:18px;fill:#fff}
+footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
+footer b{display:block;font-size:13px;color:var(--forest)}footer p{margin-top:4px;font-size:11.5px;color:var(--muted);line-height:1.9}
+@media(max-width:620px){.wrap{align-items:flex-start;padding:10px 8px 24px}.card{border-radius:22px}.hero{padding:28px 18px 24px}.body{padding:18px 13px 22px}.logo{width:62px;height:62px;border-radius:19px}.logo svg{width:32px;height:32px}.sub{font-size:11.5px}.stat strong{font-size:16px}.stat small{font-size:9px}.steps{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.tx b{font-size:15px}.tx span{font-size:12.5px}.ticker b{font-size:11px}.c{font-size:10.5px}.back span{display:none}.back{padding:0 13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
+<div class="wrap">
 
-<div class="outerWrap">
+<!-- ============ الصفحة 1 — الدخول ============ -->
+<main id="page1" class="card">
+  <header class="hero">
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4"/><path d="m10 14 2 2 4-4"/></svg></div>
+    <div class="eyebrow">SMART DOCUMENTATION</div>
+    <h1>منصة التوثيق الذكي</h1>
+    <p class="sub">خدمات رقمية مبسطة للتوثيق والتقارير والشهادات والإعلانات، تُنجز بسرعة واحترافية</p>
+  </header>
 
-  <!-- =====================================================
-       PAGE 1 — الدخول
-  ====================================================== -->
-
-  <main id="page1" class="main-card">
-
-    <a class="release-link"
-       href="https://forms.gle/EziE7npxrw8uM2Zu7"
-       target="_blank"
-       rel="noopener">
-
-      <div class="ticker">
-        <span class="ticker-badge">جديد</span>
-        <span class="ticker-text">إطلاق نظام إصدار صفحة غلاف لتقاريركم وأعمالكم — اضغط هنا</span>
-        <span class="ticker-arrow" aria-hidden="true">←</span>
-      </div>
-
+  <div class="body">
+    <a class="ticker" href="https://t.me/SmartDocumentationBot" target="_blank" rel="noopener">
+      <span class="badge">جديد</span>
+      <b>إطلاق نظام بوت رسمي في تليقرام — اضغط هنا</b>
+      <i aria-hidden="true">←</i>
     </a>
 
-    <header class="page-header">
-
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48">
-          <path d="M8 10.5 23 7l17 4v27L23 41 8 37.5z"/>
-          <path d="M23 7v34"/>
-          <path d="M12 15l8-1.8M28 13.2l8 1.8M12 21l8-1.8M28 19.2l8 1.8M12 27l8-1.8M28 25.2l8 1.8"/>
-        </svg>
-      </div>
-
-      <div class="eyebrow">خدمات رقمية للتوثيق والتقارير</div>
-
-      <h1 class="main-title">منصة التوثيق الذكي</h1>
-
-      <p class="subtitle">
-        حلول رقمية مبسطة لإنجاز أعمال التوثيق والتقارير والشهادات والإعلانات لمنسوبي التعليم.
-      </p>
-
-      <div class="gold-line"></div>
-
-    </header>
-
-    <section class="stats-grid" aria-label="إحصائيات المنصة">
-
-      <div class="stat-card">
-        <div class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/>
-            <circle cx="12" cy="12" r="2.5"/>
-          </svg>
-        </div>
-        <div class="stat-label">إجمالي الزيارات</div>
-        <div id="s_visits" class="stat-value">—</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M7 3h8l4 4v14H7z"/>
-            <path d="M15 3v5h4M10 13h6M10 17h6M10 9h2"/>
-          </svg>
-        </div>
-        <div class="stat-label">إجمالي التقارير</div>
-        <div id="s_total" class="stat-value">—</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="8.5"/>
-            <path d="M12 7v5l3.5 2"/>
-          </svg>
-        </div>
-        <div class="stat-label">متوسط مدة التنفيذ</div>
-        <div id="s_avg" class="stat-value">—</div>
-      </div>
-
+    <section class="stats" aria-label="إحصائيات المنصة">
+      <div class="stat"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg><small>إجمالي الزيارات</small><strong id="s_visits">—</strong></div>
+      <div class="stat"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 13h6M10 17h6"/></svg><small>إجمالي التقارير</small><strong id="s_total">—</strong></div>
+      <div class="stat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><small>متوسط مدة التنفيذ</small><strong id="s_avg">—</strong></div>
     </section>
+    <div class="upd">آخر تحديث للإحصائيات: <b id="s_updated">—</b></div>
 
-    <div class="updated">
-      آخر تحديث للإحصائيات:
-      <b id="s_updated">—</b>
-    </div>
-
-    <section class="login-panel">
-
-      <label class="login-label" for="passInput">
-        الوصول إلى خدمات المنصة
-      </label>
-
-      <div class="input-wrap">
-        <input
-          id="passInput"
-          type="text"
-          inputmode="numeric"
-          maxlength="4"
-          autocomplete="off"
-          placeholder="أدخل الرقم السري">
-      </div>
-
-      <button class="login-btn" type="button" onclick="checkPass()">
-        <span class="login-btn-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M10 6V4.8c0-.9.7-1.6 1.6-1.6h7.1c.9 0 1.6.7 1.6 1.6v14.4c0 .9-.7 1.6-1.6 1.6h-7.1c-.9 0-1.6-.7-1.6-1.6V18"/>
-            <path d="M3.7 12h11.1M10.5 7.7 14.8 12l-4.3 4.3"/>
-          </svg>
-        </span>
+    <section class="login">
+      <label for="passInput">الوصول إلى خدمات المنصة</label>
+      <input id="passInput" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="أدخل الرقم السري">
+      <button class="btn" type="button" onclick="checkPass()">
+        <svg viewBox="0 0 24 24"><path d="M10 6V4.8c0-.9.7-1.6 1.6-1.6h7.1c.9 0 1.6.7 1.6 1.6v14.4c0 .9-.7 1.6-1.6 1.6h-7.1c-.9 0-1.6-.7-1.6-1.6V18"/><path d="M3.7 12h11.1M10.5 7.7 14.8 12l-4.3 4.3"/></svg>
         <span>الدخول إلى المنصة</span>
       </button>
-
       <div id="msg" aria-live="polite"></div>
-
     </section>
 
-    <section class="info-box">
-
-      <div class="info-title">
-        <span class="info-title-icon">✓</span>
-        <span>كيف تعمل المنصة؟</span>
-      </div>
-
+    <section class="how">
+      <h3>✦ كيف تعمل المنصة؟</h3>
       <div class="steps">
-
-        <div class="list-row">
-          <span class="step-number">01</span>
-          <span>الدخول إلى صفحة النظام</span>
-        </div>
-
-        <div class="list-row">
-          <span class="step-number">02</span>
-          <span>اختيار نوع الخدمة المناسبة لك</span>
-        </div>
-
-        <div class="list-row">
-          <span class="step-number">03</span>
-          <span>تعبئة نموذج بسيط</span>
-        </div>
-
-        <div class="list-row">
-          <span class="step-number">04</span>
-          <span>يصلك التقرير مباشرة على بريدك الإلكتروني</span>
-        </div>
-
+        <div class="step"><em>١</em>الدخول إلى صفحة النظام</div>
+        <div class="step"><em>٢</em>اختيار نوع الخدمة المناسبة لك</div>
+        <div class="step"><em>٣</em>تعبئة نموذج بسيط</div>
+        <div class="step"><em>٤</em>يصلك التقرير مباشرة على بريدك الإلكتروني</div>
       </div>
-
     </section>
 
-    <div class="contact-buttons">
-
-      <a
-        class="contact-btn whatsapp"
-        target="_blank"
-        rel="noopener"
-        href="https://wa.me/966537131170?text=مرحباً، أواجه مشكلة في تسجيل الدخول.">
-        <span class="contact-icon">
-          <svg viewBox="0 0 32 32">
-            <path d="M16 3.2a12.7 12.7 0 0 0-10.9 19L3.5 28.5l6.6-1.7A12.7 12.7 0 1 0 16 3.2Z"/>
-            <path d="M11.3 9.8c.4-.4.8-.4 1.2-.1l1.6 2.2c.3.4.3.8 0 1.2l-.8.9c.7 1.4 1.8 2.5 3.2 3.2l.9-.8c.4-.3.8-.3 1.2 0l2.2 1.6c.3.3.3.8-.1 1.2l-.8.8c-.7.7-1.8.9-2.7.5-4.1-1.7-7.1-4.7-8.8-8.8-.4-.9-.2-2 .5-2.7z"/>
-          </svg>
-        </span>
-        <span>مشكلة في الدخول؟ تواصل معنا</span>
+    <div class="contacts">
+      <a class="c wa" target="_blank" rel="noopener" href="https://wa.me/966537131170?text=مرحباً، أواجه مشكلة في تسجيل الدخول.">
+        <svg viewBox="0 0 32 32"><path d="M16 3.2a12.7 12.7 0 0 0-10.9 19L3.5 28.5l6.6-1.7A12.7 12.7 0 1 0 16 3.2Z"/></svg><span>مشكلة في الدخول؟ تواصل معنا</span>
       </a>
-
-      <a
-        class="contact-btn telegram"
-        target="_blank"
-        rel="noopener"
-        href="https://t.me/edu_tech_dev">
-        <span class="contact-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M21 4 3.8 10.6c-.8.3-.8 1.4 0 1.7l4.4 1.5 1.7 5.4c.2.7 1.1.9 1.6.3l2.5-3 4.8 3.5c.6.4 1.4.1 1.6-.6L22 5c.2-.8-.3-1.3-1-1z"/>
-            <path d="m8.2 13.8 8.9-6.1-6.3 7.5"/>
-          </svg>
-        </span>
-        <span>قناة المنصة</span>
-      </a>
-
-    </div>
-
-  </main>
-
-
-  <!-- =====================================================
-       PAGE 2 — الخدمات
-  ====================================================== -->
-
-  <section id="page2" class="main-card">
-
-    <header class="services-header">
-      <h2 class="services-title">اختر الخدمة التي تناسبك</h2>
-      <p class="services-sub">خدمات رقمية مبسطة لإنجاز أعمالك بسرعة واحترافية</p>
-    </header>
-
-    <!-- زر العودة إلى الصفحة الرئيسية — يظهر في الصفحة الثانية فقط -->
-    <button class="top-back" type="button" onclick="backToLogin()">
-      <span class="back-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M9 6 3 12l6 6"/>
-          <path d="M3 12h14"/>
-          <path d="M15 5h2.5A3.5 3.5 0 0 1 21 8.5v7a3.5 3.5 0 0 1-3.5 3.5H15"/>
-        </svg>
-      </span>
-      <span>العودة إلى الصفحة الرئيسية</span>
-    </button>
-
-<div class="svcGrid">
-
-  <!-- 01 — تقرير عام -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service1')"
-    onkeydown="serviceKey(event,'service1')">
-
-    <span class="svcNumber">01</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M5 4h10l4 4v12H5z"/>
-        <path d="M15 4v5h4M8 13h8M8 17h6M8 9h3"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">تقرير عام</div>
-      <div class="svcDesc">تقرير مدعوم بصورتين وباركود بالبرامج العامة</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-   <!-- 02 — تقرير تنفيذي -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service16')"
-    onkeydown="serviceKey(event,'service16')">
-
-    <span class="svcNumber">02</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M5 4h10l4 4v12H5z"/>
-        <path d="M15 4v5h4"/>
-        <path d="M8 13h8M8 16h8"/>
-        <path d="m9 19 2-2 2 2"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">( جديد ) تقرير تنفيذي</div>
-      <div class="svcDesc">توثيق أساليب وإجراءات تنفيذ البرامج مع إرفاق صورتين</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-  <!-- 03 — تقرير تفعيل حصة النشاط -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service3')"
-    onkeydown="serviceKey(event,'service3')">
-
-    <span class="svcNumber">03</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M6 4h12v16H6z"/>
-        <path d="M9 8h6M9 12h6M9 16h4"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">تقرير تفعيل حصة النشاط</div>
-      <div class="svcDesc">تقرير ونموذج صادر من وزارة التعليم</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 04 — تقرير تنفيذ إذاعة مدرسية -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service9')"
-    onkeydown="serviceKey(event,'service9')">
-
-    <span class="svcNumber">04</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 3v18M3 12h18"/>
-        <circle cx="12" cy="12" r="8"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">تقرير تنفيذ إذاعة مدرسية</div>
-      <div class="svcDesc">تقرير مدعوم بصورتين وباركود</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 05 — تقرير تنفيذ مسابقة -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service7')"
-    onkeydown="serviceKey(event,'service7')">
-
-    <span class="svcNumber">05</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M4 5h16v14H4z"/>
-        <path d="M8 9h8M8 13h5"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">تقرير تنفيذ مسابقة</div>
-      <div class="svcDesc">نموذج صادر من وزارة التعليم</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 06 — تقرير تنفيذ مبادرة -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service8')"
-    onkeydown="serviceKey(event,'service8')">
-
-    <span class="svcNumber">06</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="8"/>
-        <path d="M12 8v4l3 2"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">تقرير تنفيذ مبادرة</div>
-      <div class="svcDesc">نموذج صادر من وزارة التعليم</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 07 — تقرير قياس الأثر -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service12')"
-    onkeydown="serviceKey(event,'service12')">
-
-    <span class="svcNumber">07</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="8"/>
-        <path d="M12 7v5l3 2"/>
-        <path d="M8 3.5 6.5 2M16 3.5 17.5 2"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">تقرير قياس الأثر</div>
-      <div class="svcDesc">استمارة تقييم وقياس مدعومة بباركود</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 08 — تقرير المجتمع المهني -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service13')"
-    onkeydown="serviceKey(event,'service13')">
-
-    <span class="svcNumber">08</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <circle cx="8" cy="8" r="3"/>
-        <circle cx="16" cy="8" r="3"/>
-        <path d="M3.5 19c.5-3 2-5 4.5-5s4 2 4.5 5"/>
-        <path d="M11.5 19c.5-3 2-5 4.5-5s3.6 2 4 5"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">تقرير المجتمع المهني</div>
-      <div class="svcDesc">استمارة جلسات المجتمع المهني</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 09 — تقرير شراكة مجتمعية -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service15')"
-    onkeydown="serviceKey(event,'service15')">
-
-    <span class="svcNumber">09</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M4 6h16v13H4z"/>
-        <path d="M8 10h8M8 14h5"/>
-        <path d="M9 19v2M15 19v2"/>
-        <path d="M12 6V4"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">تقرير شراكة مجتمعية</div>
-      <div class="svcDesc">استمارة معتمدة من وزارة التعليم</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 10 — إصدار شهادات مفردة -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service2')"
-    onkeydown="serviceKey(event,'service2')">
-
-    <span class="svcNumber">10</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 3.5 14.4 8l5 .7-3.6 3.5.9 5-4.7-2.4-4.7 2.4.9-5-3.6-3.5 5-.7z"/>
-        <path d="M8 20h8"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">إصدار شهادة لمستفيد واحد</div>
-      <div class="svcDesc">شهادة شكر بعدة أشكال</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 11 — إصدار شهادات متعددة -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service5')"
-    onkeydown="serviceKey(event,'service5')">
-
-    <span class="svcNumber">11</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 3.5 14.2 8l4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8L5 8.7 9.8 8z"/>
-        <path d="M4 20h16"/>
-        <path d="M7 18h10"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">إصدار شهادات جماعية لـ20 مستفيدًا أو أقل</div>
-      <div class="svcDesc">شهادات شكر بعدة أشكال</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 12 — تقرير تواصل مع ولي الأمر -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service4')"
-    onkeydown="serviceKey(event,'service4')">
-
-    <span class="svcNumber">12</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <circle cx="8" cy="8" r="2.7"/>
-        <circle cx="16" cy="9" r="2.7"/>
-        <path d="M3.5 19c.5-3 2-4.5 4.5-4.5S12 16 12.5 19"/>
-        <path d="M12 19c.4-2.7 1.8-4 4-4 2.3 0 3.6 1.4 4 4"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">تقرير تواصل مع ولي الأمر</div>
-      <div class="svcDesc">تقرير مدعوم بصورة واحدة</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 13 — إصدار إعلان -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service6')"
-    onkeydown="serviceKey(event,'service6')">
-
-    <span class="svcNumber">13</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M4 18h16"/>
-        <path d="M6 18V8l6-4 6 4v10"/>
-        <path d="M9 18v-5h6v5"/>
-        <path d="M12 7v2"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">إصدار إعلان</div>
-      <div class="svcDesc">إنشاء وإصدار إعلان للمدرسة</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 14 — توثيق الغياب -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service10')"
-    onkeydown="serviceKey(event,'service10')">
-
-    <span class="svcNumber">14</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <rect x="4" y="5" width="16" height="15" rx="2"/>
-        <path d="M8 3v4M16 3v4"/>
-        <path d="M7 10h10"/>
-        <path d="m8 14 2 2 5-5"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">توثيق الغياب</div>
-      <div class="svcDesc">لطلب الخدمة عبر واتساب</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 15 — الإحالة الطلابية -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service11')"
-    onkeydown="serviceKey(event,'service11')">
-
-    <span class="svcNumber">15</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <circle cx="9" cy="8" r="3"/>
-        <path d="M4 19c0-3 2-5 5-5s5 2 5 5"/>
-        <path d="M14 12h6"/>
-        <path d="m17 9 3 3-3 3"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">الإحالة الطلابية</div>
-      <div class="svcDesc">إحالة إلكترونية متكاملة بين المعلمة والوكيلة والمرشدة</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-
-  <!-- 16 — برمجة وتصميم ملف إنجاز -->
-  <article class="svc" role="button" tabindex="0"
-    onclick="goService('service14')"
-    onkeydown="serviceKey(event,'service14')">
-
-    <span class="svcNumber">16</span>
-
-    <div class="svcIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M4 4h16v16H4z"/>
-        <path d="M8 8h8M8 12h5M8 16h8"/>
-        <path d="M16 13l3 3-3 3"/>
-      </svg>
-    </div>
-
-    <div class="svcText">
-      <div class="svcName">برمجة وتصميم ملف إنجاز</div>
-      <div class="svcDesc">تصميم واجهة احترافية وربطها بملفات ومستندات المعلمة</div>
-    </div>
-
-    <span class="svcArrow" aria-hidden="true">←</span>
-  </article>
-
-</div>
-
-    <!-- 2. زر دعم واتساب -->
-    <div class="svcFooter">
-      <a
-        class="support-btn"
-        target="_blank"
-        rel="noopener"
-        href="https://wa.me/966537131170?text=مرحباً، أحتاج مساعدة ">
-        <span class="support-icon">
-          <svg viewBox="0 0 32 32">
-            <path d="M16 2.7c-7.4 0-13.3 5.8-13.3 13 0 2.4.7 4.7 1.9 6.7L3.3 29l6.8-1.8c1.8.9 3.8 1.4 5.9 1.4 7.4 0 13.3-5.8 13.3-13S23.4 2.7 16 2.7Z"/>
-            <path d="M10.8 9.8c.4-.4.9-.4 1.3-.1l1.7 2.2c.3.4.3.9-.1 1.3l-.8.8c.7 1.5 1.8 2.6 3.3 3.3l.8-.8c.4-.4.9-.4 1.3-.1l2.2 1.7c.3.4.3.9-.1 1.3l-.7.7c-.8.8-2 .9-3 .5-4.2-1.7-7.3-4.8-9-9-.4-1-.2-2.2.5-3z"/>
-          </svg>
-        </span>
-        <span>دعم واتساب</span>
+      <a class="c tg" target="_blank" rel="noopener" href="https://t.me/edu_tech_dev">
+        <svg viewBox="0 0 24 24"><path d="M21 4 3.8 10.6c-.8.3-.8 1.4 0 1.7l4.4 1.5 1.7 5.4c.2.7 1.1.9 1.6.3l2.5-3 4.8 3.5c.6.4 1.4.1 1.6-.6L22 5c.2-.8-.3-1.3-1-1z"/></svg><span>قناة المنصة</span>
       </a>
     </div>
+  </div>
+</main>
 
-    <!-- 3. تذييل الصفحة -->
-    <footer class="page-footer">
-      <div class="footer-brand">منصة التوثيق الذكي</div>
-      <div class="footer-text">
-        توثيق • تقارير • شهادات • إعلانات
-        <br>
-        رمز الوثيقة المعتمدة : FL-144638676
-              </div>
+<!-- ============ الصفحة 2 — الخدمات ============ -->
+<section id="page2" class="card">
+  <header class="hero" style="padding:26px 20px 22px">
+    <div class="eyebrow">SERVICES</div>
+    <h1 style="font-size:clamp(20px,4.5vw,28px)">اختر الخدمة التي تناسبك</h1>
+    <p class="sub" style="margin-top:6px">خدمات رقمية مبسطة لإنجاز أعمالك بسرعة واحترافية</p>
+  </header>
+  <div class="body">
+    <div class="bar">
+      <button class="back" type="button" onclick="backToLogin()">
+        <svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6"/><path d="M3 12h14"/></svg><span>الصفحة الرئيسية</span>
+      </button>
+      <input class="search" id="q" type="search" placeholder="ابحث عن خدمة…" aria-label="بحث في الخدمات">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">لا توجد خدمة مطابقة لبحثك</div>
+
+    <a class="support" target="_blank" rel="noopener" href="https://wa.me/966537131170?text=مرحباً، أحتاج مساعدة ">
+      <svg viewBox="0 0 32 32"><path d="M16 2.7c-7.4 0-13.3 5.8-13.3 13 0 2.4.7 4.7 1.9 6.7L3.3 29l6.8-1.8c1.8.9 3.8 1.4 5.9 1.4 7.4 0 13.3-5.8 13.3-13S23.4 2.7 16 2.7Z"/></svg><span>دعم واتساب</span>
+    </a>
+    <footer>
+      <b>منصة التوثيق الذكي</b>
+      <p>توثيق • تقارير • شهادات • إعلانات<br>رمز الوثيقة المعتمدة : FL-144638676</p>
     </footer>
-
-  </section>
+  </div>
+</section>
 
 </div>
 
 <script>
-/*************************************************
- * وضع التشغيل
- *
- * FREE = دخول مباشر
- * PAID = رقم سري
- *************************************************/
-
+/* وضع التشغيل: FREE = دخول مباشر | PAID = رقم سري */
 const MODE = "FREE";
 
-
-/*************************************************
- * الأرقام السرية الأصلية
- *************************************************/
-
-const passwords = new Set([
-  "1234",
-  "2024",
-  "7788",
-  "9988",
-  "0693",
-  "1111",
-  "2222",
-  "3333"
-]);
-
-
-/*************************************************
- * العناصر
- *************************************************/
+/* الأرقام السرية الأصلية */
+const passwords = new Set(["1234","2024","7788","9988","0693","1111","2222","3333"]);
 
 const passInput = document.getElementById("passInput");
 const msg = document.getElementById("msg");
 const page1 = document.getElementById("page1");
 const page2 = document.getElementById("page2");
 
-
-/*************************************************
- * FREE = إخفاء الرقم السري
- *************************************************/
-
-if (MODE === "FREE" && passInput) {
-  passInput.style.display = "none";
-}
-
-
-/*************************************************
- * فلترة الرقم السري
- *************************************************/
+if (MODE === "FREE" && passInput) passInput.style.display = "none";
 
 if (passInput) {
-
-  passInput.addEventListener("input", () => {
-    passInput.value = passInput.value
-      .replace(/\D/g, "")
-      .slice(0, 4);
-  });
-
-  passInput.addEventListener("keydown", e => {
-    if (e.key === "Enter") {
-      checkPass();
-    }
-  });
-
+  passInput.addEventListener("input", () => { passInput.value = passInput.value.replace(/\D/g,"").slice(0,4); });
+  passInput.addEventListener("keydown", e => { if (e.key === "Enter") checkPass(); });
 }
 
-
-/*************************************************
- * الانتقال إلى صفحة الخدمات
- *************************************************/
-
-function showServicesPage() {
-
+function showServicesPage(){
   page1.style.display = "none";
   page2.style.display = "block";
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-
-/*************************************************
- * الرجوع إلى صفحة الدخول
- *************************************************/
-
-function backToLogin() {
-
+function backToLogin(){
   page2.style.display = "none";
   page1.style.display = "block";
-
-  if (msg) {
-    msg.style.color = "#B84444";
-    msg.textContent = "";
-  }
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
+  if (msg){ msg.style.color = "#B84444"; msg.textContent = ""; }
+  window.scrollTo({top:0,behavior:"smooth"});
 }
+function shakeMsg(){ msg.style.animation = "none"; void msg.offsetWidth; msg.style.animation = "shake .3s"; }
 
-
-/*************************************************
- * تسجيل الدخول
- *************************************************/
-
-function checkPass() {
-
-  if (MODE === "FREE") {
-    showServicesPage();
-    return;
-  }
-
+function checkPass(){
+  if (MODE === "FREE"){ showServicesPage(); return; }
   const v = (passInput?.value || "").trim();
-
-  if (msg) {
-    msg.style.animation = "";
-  }
-
-  if (!v) {
-
-    if (msg) {
-      msg.textContent = "⚠️ الرجاء إدخال الرقم السري";
-      msg.style.color = "#B84444";
-      msg.style.animation = "shake .3s";
-    }
-
-    return;
-  }
-
-  if (passwords.has(v)) {
-
-    if (msg) {
-      msg.style.color = "#176D53";
-      msg.textContent = "✔️ رقم صحيح… جارٍ التحويل";
-    }
-
+  if (!v){ msg.textContent = "⚠️ الرجاء إدخال الرقم السري"; msg.style.color = "#B84444"; shakeMsg(); return; }
+  if (passwords.has(v)){
+    msg.style.color = "#176D53"; msg.textContent = "✔️ رقم صحيح… جارٍ التحويل";
     setTimeout(showServicesPage, 250);
-
   } else {
-
-    if (msg) {
-      msg.style.color = "#B84444";
-      msg.textContent = "❌ الرقم السري غير صحيح";
-      msg.style.animation = "shake .3s";
-    }
-
-  }
-
-}
-
-
-/*************************************************
- * دعم لوحة المفاتيح للخدمات
- *************************************************/
-
-function serviceKey(event, key) {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    goService(key);
+    msg.style.color = "#B84444"; msg.textContent = "❌ الرقم السري غير صحيح"; shakeMsg();
   }
 }
 
-
-/*************************************************
- * إحصائيات صفحة الدخول
- *************************************************/
-
-const STATS_MANUAL = {
-  totalVisits: 38932,
-  totalOps: 15338,
-  avgSeconds: 12.6,
-  updatedText: "اليوم • 8:07 م"
-};
-
-
-/*************************************************
- * تنسيق الأرقام
- *************************************************/
-
-const fmt = n =>
-  new Intl.NumberFormat("ar-SA").format(n);
-
-
-/*************************************************
- * عرض الإحصائيات
- *************************************************/
-
-if (document.getElementById("s_visits")) {
-
-  document.getElementById("s_visits").textContent =
-    fmt(STATS_MANUAL.totalVisits);
-
-  document.getElementById("s_total").textContent =
-    fmt(STATS_MANUAL.totalOps);
-
-  document.getElementById("s_avg").textContent =
-    new Intl.NumberFormat("ar-SA").format(STATS_MANUAL.avgSeconds) + " ث";
-
-  document.getElementById("s_updated").textContent =
-    STATS_MANUAL.updatedText;
-
+function serviceKey(event, key){
+  if (event.key === "Enter" || event.key === " "){ event.preventDefault(); goService(key); }
 }
 
+/* إحصائيات صفحة الدخول */
+const STATS_MANUAL = { totalVisits:38932, totalOps:15338, avgSeconds:12.6, updatedText:"اليوم • 8:07 م" };
+const fmt = n => new Intl.NumberFormat("ar-SA").format(n);
 
-/*************************************************
- * روابط الخدمات — محفوظة كما هي
- *************************************************/
+(function(){
+  const set = (id,t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+  /* عدّ تصاعدي سلس */
+  function count(id, to, suffix){
+    const e = document.getElementById(id); if (!e) return;
+    const t0 = performance.now(), d = 1100;
+    (function step(t){
+      const p = Math.min((t - t0)/d, 1), v = to * (1 - Math.pow(1-p,3));
+      e.textContent = fmt(to % 1 ? +v.toFixed(1) : Math.round(v)) + (suffix||"");
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  count("s_visits", STATS_MANUAL.totalVisits);
+  count("s_total", STATS_MANUAL.totalOps);
+  count("s_avg", STATS_MANUAL.avgSeconds, " ث");
+  set("s_updated", STATS_MANUAL.updatedText);
+})();
 
+/* روابط الخدمات — محفوظة كما هي */
 const SERVICE_URLS = {
-
-  service1:
-    "https://forms.gle/YEa8qcdEENjLmGeq6",
-
-  service2:
-    "https://forms.gle/Sm1JkYR8MRMiweXz5",
-
-  service3:
-    "https://forms.gle/P4PYnWb9xPsarEAD7",
-
-  service4:
-    "https://forms.gle/yWQbtHXSg19bPQ9A7",
-
-  service5:
-    "https://forms.gle/KyPERdFz9R5u75aG9",
-
-  service6:
-    "https://forms.gle/1gaU1R1APwum9QWy7",
-
-  service7:
-    "https://forms.gle/jeJKcwTVqHrKMKZG6",
-
-  service8:
-    "https://forms.gle/HDi9KKVj8VBupjmW9",
-
-  service9:
-    "https://forms.gle/gnpz2QAf3thxSjj28",
-
-  service10:
-    "https://drive.google.com/file/d/15hCrZXrS0xxMx7dp1ybymUVKDsF-Krgg/view?usp=sharing",
-
-  service11:
-    "https://drive.google.com/file/d/1ksx52jnvpYE9veSidBLB8HpPlcEgq-iV/view?usp=sharing",
-
-  service12:
-    "https://forms.gle/94rjpLvDaAwyivnz8",
-
-  service13:
-    "https://forms.gle/4fJrdSQYKu8X7aNV9",
-
-  service14:
-  "https://sites.google.com/view/eportfolio-demo01/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9",
-
-service15:
-  "https://forms.gle/gUMD9yE8AJ6EhaMx7",
-
-  service16:
-  "https://forms.gle/awbudJsqftW7BGJw9"
-
+  service1:"https://forms.gle/YEa8qcdEENjLmGeq6",
+  service2:"https://forms.gle/Sm1JkYR8MRMiweXz5",
+  service3:"https://forms.gle/P4PYnWb9xPsarEAD7",
+  service4:"https://forms.gle/yWQbtHXSg19bPQ9A7",
+  service5:"https://forms.gle/KyPERdFz9R5u75aG9",
+  service6:"https://forms.gle/1gaU1R1APwum9QWy7",
+  service7:"https://forms.gle/jeJKcwTVqHrKMKZG6",
+  service8:"https://forms.gle/HDi9KKVj8VBupjmW9",
+  service9:"https://forms.gle/gnpz2QAf3thxSjj28",
+  service10:"https://drive.google.com/file/d/15hCrZXrS0xxMx7dp1ybymUVKDsF-Krgg/view?usp=sharing",
+  service11:"https://drive.google.com/file/d/1ksx52jnvpYE9veSidBLB8HpPlcEgq-iV/view?usp=sharing",
+  service12:"https://forms.gle/94rjpLvDaAwyivnz8",
+  service13:"https://forms.gle/4fJrdSQYKu8X7aNV9",
+  service14:"https://sites.google.com/view/eportfolio-demo01/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9",
+  service15:"https://forms.gle/gUMD9yE8AJ6EhaMx7",
+  service16:"https://forms.gle/awbudJsqftW7BGJw9"
 };
 
-/*************************************************
- * عدادات الخدمات
- *************************************************/
-
+/* عدادات الخدمات (محفوظة) */
 const SERVICE_STATS_MANUAL = {
-
-  service1: {
-    count: 2780,
-    updated: "الأسبوع الحالي"
-  },
-
-  service2: {
-    count: 1056,
-    updated: "الأسبوع الحالي"
-  },
-
-  service3: {
-    count: 678,
-    updated: "الأسبوع الحالي"
-  },
-
-  service4: {
-    count: 75,
-    updated: "الأسبوع الحالي"
-  },
-
-  service5: {
-    count: 2342,
-    updated: "الأسبوع الحالي"
-  },
-
-  service6: {
-    count: 77,
-    updated: "الأسبوع الحالي"
-  }
-
+  service1:{count:2780,updated:"الأسبوع الحالي"}, service2:{count:1056,updated:"الأسبوع الحالي"},
+  service3:{count:678,updated:"الأسبوع الحالي"},  service4:{count:75,updated:"الأسبوع الحالي"},
+  service5:{count:2342,updated:"الأسبوع الحالي"}, service6:{count:77,updated:"الأسبوع الحالي"}
 };
 
-
-/*************************************************
- * عرض إحصائيات الخدمات
- *************************************************/
-
-function renderServiceStats() {
-
-  Object.keys(SERVICE_STATS_MANUAL).forEach(k => {
-
-    const c = document.getElementById("c_" + k);
-    const u = document.getElementById("u_" + k);
-
-    if (c) {
-      c.textContent = fmt(SERVICE_STATS_MANUAL[k].count);
-    }
-
-    if (u) {
-      u.textContent =
-        "آخر تحديث: " +
-        (SERVICE_STATS_MANUAL[k].updated || "—");
-    }
-
-  });
-
-}
-
-renderServiceStats();
-
-
-/*************************************************
- * فتح الخدمة
- *************************************************/
-
-function futureService(n) {
-  alert("هذه الخدمة مخصصة للإضافة مستقبلًا — سيتم تفعيلها عند وضع الرابط.");
-}
-
-function futureServiceKey(event, n) {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    futureService(n);
-  }
-}
-
-function goService(k) {
-
+function goService(k){
   const url = SERVICE_URLS[k];
-
-  if (!url || url.includes("PUT_")) {
-
-    alert(
-      "فضلاً حدّث رابط الفورم لهذه الخدمة داخل SERVICE_URLS."
-    );
-
-    return;
-  }
-
+  if (!url || url.includes("PUT_")){ alert("فضلاً حدّث رابط الفورم لهذه الخدمة داخل SERVICE_URLS."); return; }
   window.open(url, "_blank");
-
 }
-</script>
 
+/* ===== بطاقات الخدمات (نفس الترتيب والمفاتيح الأصلية) ===== */
+const ICONS = {
+  doc:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v5h4M8 13h8M8 17h6"/>',
+  up:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v5h4M8 14h8"/><path d="m9 19 2-2 2 2"/>',
+  note:'<path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8"/>',
+  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+  chart:'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',
+  users:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3.5 19c.5-3 2-5 4.5-5s4 2 4.5 5M11.5 19c.5-3 2-5 4.5-5s3.6 2 4 5"/>',
+  hand:'<path d="M4 6h16v13H4z"/><path d="M8 10h8M8 14h5M12 6V4"/>',
+  star:'<path d="M12 3.5 14.4 8l5 .7-3.6 3.5.9 5-4.7-2.4-4.7 2.4.9-5-3.6-3.5 5-.7z"/><path d="M8 21h8"/>',
+  stars:'<path d="M12 3.5 14.2 8l4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8L5 8.7 9.8 8z"/><path d="M4 21h16"/>',
+  parent:'<circle cx="8" cy="8" r="2.7"/><circle cx="16" cy="9" r="2.7"/><path d="M3.5 19c.5-3 2-4.5 4.5-4.5S12 16 12.5 19M12 19c.4-2.7 1.8-4 4-4 2.3 0 3.6 1.4 4 4"/>',
+  ad:'<path d="M3 10v4h4l7 4V6L7 10zM18 9a4 4 0 0 1 0 6"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M7 10h10m-9 4 2 2 5-5"/>',
+  send:'<circle cx="9" cy="8" r="3"/><path d="M4 19c0-3 2-5 5-5s5 2 5 5M14 12h6m-3-3 3 3-3 3"/>',
+  folder:'<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h8"/>'
+};
+const SERVICES = [
+  ["service1","doc","تقرير عام","تقرير مدعوم بصورتين وباركود بالبرامج العامة","r"],
+  ["service16","up","تقرير تنفيذي","توثيق أساليب وإجراءات تنفيذ البرامج مع إرفاق صورتين","r"],
+  ["service3","note","تقرير تفعيل حصة النشاط","تقرير ونموذج صادر من وزارة التعليم","r"],
+  ["service9","mic","تقرير تنفيذ إذاعة مدرسية","تقرير مدعوم بصورتين وباركود","r"],
+  ["service7","trophy","تقرير تنفيذ مسابقة","نموذج صادر من وزارة التعليم","r"],
+  ["service8","bulb","تقرير تنفيذ مبادرة","نموذج صادر من وزارة التعليم","r"],
+  ["service12","chart","تقرير قياس الأثر","استمارة تقييم وقياس مدعومة بباركود","r"],
+  ["service13","users","تقرير المجتمع المهني","استمارة جلسات المجتمع المهني","r"],
+  ["service15","hand","تقرير شراكة مجتمعية","استمارة معتمدة من وزارة التعليم","r"],
+  ["service2","star","إصدار شهادة لمستفيد واحد","شهادة شكر بعدة أشكال","c"],
+  ["service5","stars","إصدار شهادات جماعية لـ20 مستفيدًا أو أقل","شهادات شكر بعدة أشكال","c"],
+  ["service4","parent","تقرير تواصل مع ولي الأمر","تقرير مدعوم بصورة واحدة","r"],
+  ["service6","ad","إصدار إعلان","إنشاء وإصدار إعلان للمدرسة","c"],
+  ["service10","cal","توثيق الغياب","لطلب الخدمة عبر واتساب","s"],
+  ["service11","send","الإحالة الطلابية","إحالة إلكترونية متكاملة بين المعلمة والوكيلة والمرشدة","s"],
+  ["service14","folder","برمجة وتصميم ملف إنجاز","تصميم واجهة احترافية وربطها بملفات ومستندات المعلمة","s"]
+];
+const CATS = [["all","الكل"],["r","التقارير"],["c","الشهادات والإعلانات"],["s","أنظمة وخدمات"]];
+let cat = "all";
+const grid = document.getElementById("grid"), chips = document.getElementById("chips"), q = document.getElementById("q"), empty = document.getElementById("empty");
+
+SERVICES.forEach(([k,ic,name,desc,c], i) => {
+  const el = document.createElement("article");
+  el.className = "svc"; el.tabIndex = 0; el.setAttribute("role","button");
+  el.dataset.c = c; el.dataset.t = name + " " + desc;
+  el.style.animationDelay = (i*30) + "ms";
+  el.innerHTML = '<span class="no">'+String(i+1).padStart(2,"0")+'</span><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICONS[ic]+'</svg></div><div class="tx"><b>'+name+'</b><span>'+desc+'</span></div><span class="ar" aria-hidden="true">←</span>';
+  el.onclick = () => goService(k);
+  el.onkeydown = e => serviceKey(e, k);
+  grid.appendChild(el);
+});
+CATS.forEach(([id,label]) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (id === "all" ? " on" : ""); b.type = "button"; b.textContent = label;
+  b.onclick = () => { cat = id; [...chips.children].forEach(x => x.classList.toggle("on", x === b)); filter(); };
+  chips.appendChild(b);
+});
+function filter(){
+  const t = q.value.trim(); let n = 0;
+  [...grid.children].forEach(el => {
+    const ok = (cat === "all" || el.dataset.c === cat) && (!t || el.dataset.t.includes(t));
+    el.style.display = ok ? "" : "none"; if (ok) n++;
+  });
+  empty.style.display = n ? "none" : "block";
+}
+q.addEventListener("input", filter);
+</script>
 </body>
 </html>
