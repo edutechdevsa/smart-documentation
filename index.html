@@ -208,11 +208,16 @@ function backToLogin(){
 function shakeMsg(){ msg.style.animation = "none"; void msg.offsetWidth; msg.style.animation = "shake .3s"; }
 
 function checkPass(){
-  if (MODE === "FREE"){ showServicesPage(); return; }
+  if (MODE === "FREE"){
+    registerEntry();
+    showServicesPage();
+    return;
+  }
   const v = (passInput?.value || "").trim();
   if (!v){ msg.textContent = "⚠️ الرجاء إدخال الرقم السري"; msg.style.color = "#B84444"; shakeMsg(); return; }
   if (passwords.has(v)){
     msg.style.color = "#176D53"; msg.textContent = "✔️ رقم صحيح… جارٍ التحويل";
+    registerEntry();
     setTimeout(showServicesPage, 250);
   } else {
     msg.style.color = "#B84444"; msg.textContent = "❌ الرقم السري غير صحيح"; shakeMsg();
@@ -223,27 +228,68 @@ function serviceKey(event, key){
   if (event.key === "Enter" || event.key === " "){ event.preventDefault(); goService(key); }
 }
 
-/* إحصائيات صفحة الدخول */
-const STATS_MANUAL = { totalVisits:38932, totalOps:15338, avgSeconds:12.6, updatedText:"اليوم • 8:07 م" };
-const fmt = n => new Intl.NumberFormat("ar-SA").format(n);
+/* إحصائيات مباشرة — تُحفظ مركزيًا في Google Apps Script */
+const STATS_API_URL = "https://script.google.com/macros/s/AKfycbyq1UVPdq6-SdFbDrVpbhZM2QR1PH2izCHAEKZSa8Lk0RDC6EJNtTFjbAOPp_Jr7WLNkw/exec";
+const STATS_FALLBACK = { totalVisits: 38932, totalOps: 15338, avgSeconds: 12.6, updatedText: "الأرقام السابقة" };
+const fmt = n => new Intl.NumberFormat("ar-SA").format(Number(n) || 0);
 
-(function(){
-  const set = (id,t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
-  /* عدّ تصاعدي سلس */
-  function count(id, to, suffix){
-    const e = document.getElementById(id); if (!e) return;
-    const t0 = performance.now(), d = 1100;
-    (function step(t){
-      const p = Math.min((t - t0)/d, 1), v = to * (1 - Math.pow(1-p,3));
-      e.textContent = fmt(to % 1 ? +v.toFixed(1) : Math.round(v)) + (suffix||"");
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-  count("s_visits", STATS_MANUAL.totalVisits);
-  count("s_total", STATS_MANUAL.totalOps);
-  count("s_avg", STATS_MANUAL.avgSeconds, " ث");
-  set("s_updated", STATS_MANUAL.updatedText);
+function animateStat(id, value, suffix){
+  const el = document.getElementById(id);
+  if (!el) return;
+  const target = Number(value) || 0;
+  const start = performance.now(), duration = 850;
+  (function tick(now){
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const shown = target % 1 ? (target * eased).toFixed(1) : Math.round(target * eased);
+    el.textContent = fmt(shown) + (suffix || "");
+    if (p < 1) requestAnimationFrame(tick);
+  })(start);
+}
+
+function updateLiveStats(data){
+  if (!data || data.ok === false) return;
+  animateStat("s_visits", data.totalVisits);
+  animateStat("s_total", data.totalOps);
+  const updated = document.getElementById("s_updated");
+  if (updated) updated.textContent = data.updatedText || "تم التحديث الآن";
+}
+
+/* عرض الأرقام السابقة مباشرة، ثم استبدالها بالأرقام الحقيقية من الخادم */
+(function showFallbackStats(){
+  animateStat("s_visits", STATS_FALLBACK.totalVisits);
+  animateStat("s_total", STATS_FALLBACK.totalOps);
+  animateStat("s_avg", STATS_FALLBACK.avgSeconds, " ث");
+  const updated = document.getElementById("s_updated");
+  if (updated) updated.textContent = STATS_FALLBACK.updatedText;
 })();
+
+/* JSONP لتجاوز قيود CORS بين GitHub Pages وGoogle Apps Script */
+function callStatsApi(action){
+  if (!STATS_API_URL) return;
+  const callbackName = "statsCallback_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+  const script = document.createElement("script");
+  let timeout;
+  const cleanup = () => {
+    if (timeout) clearTimeout(timeout);
+    try { delete window[callbackName]; } catch(e) { window[callbackName] = undefined; }
+    script.remove();
+  };
+  window[callbackName] = data => {
+    if (data && data.ok) updateLiveStats(data);
+    cleanup();
+  };
+  script.onerror = cleanup;
+  timeout = setTimeout(cleanup, 12000);
+  script.src = STATS_API_URL + "?action=" + encodeURIComponent(action) + "&callback=" + encodeURIComponent(callbackName) + "&_=" + Date.now();
+  document.head.appendChild(script);
+}
+
+/* كل ضغطة صحيحة على زر الدخول تزيد الزيارات والتقارير معًا بمقدار واحد */
+function registerEntry(){ callStatsApi("enter"); }
+
+/* جلب الأرقام الحقيقية عند فتح صفحة الدخول */
+callStatsApi("stats");
 
 /* روابط الخدمات — محفوظة كما هي */
 const SERVICE_URLS = {
