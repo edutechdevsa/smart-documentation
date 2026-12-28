@@ -91,6 +91,28 @@ footer b{display:block;font-size:13px;color:var(--forest)}footer p{margin-top:4p
 #brandSplash .splash-name b{color:#f2d27f}
 #brandSplash .splash-name small{display:block;margin-top:8px;font-size:15px;font-weight:400;color:#cfe5df}
 @media(prefers-reduced-motion:reduce){#brandSplash canvas{display:none}}
+
+/* إعلان مختصر للمنصة الجديدة — يحافظ على أولوية البوابة الحالية */
+.new-launch{position:relative;margin:0 0 16px;padding:13px 15px;border:1px solid rgba(184,146,59,.34);border-radius:16px;background:linear-gradient(120deg,#f7fbf8,#eef5f0);box-shadow:0 5px 18px rgba(7,60,50,.055);overflow:hidden}
+.launch-row{display:flex;align-items:center;gap:12px}
+.launch-mark{flex:0 0 42px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#0e7258,#073c32);color:#f0d58b;font-size:20px;box-shadow:0 4px 10px rgba(7,60,50,.14)}
+.launch-content{min-width:0;flex:1}
+.launch-top{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.launch-pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;background:#e2f0e8;color:#12634e;font-size:9px;font-weight:900}
+.launch-kicker{font-size:9px;font-weight:800;color:#94742d}
+.launch-heading{color:#073c32;font-size:clamp(14px,2.5vw,17px);font-weight:900;line-height:1.5;margin:0 0 2px}
+.launch-copy{color:#526b61;font-size:10.5px;line-height:1.7;margin:0}
+.launch-actions{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.launch-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border-radius:10px;background:linear-gradient(135deg,#14745b,#073c32);color:#fff;font-size:11px;font-weight:900;box-shadow:0 4px 10px rgba(7,60,50,.12);transition:.2s}
+.launch-cta:hover{transform:translateY(-1px)}
+.launch-video-toggle{border:1px solid #cbded2;border-radius:10px;padding:7px 11px;background:rgba(255,255,255,.7);color:#315b4d;font:800 10px inherit;cursor:pointer}
+.launch-video-panel{margin-top:10px}
+.launch-video-wrap{border-radius:12px;overflow:hidden;background:#062f28;border:1px solid rgba(7,60,50,.13)}
+.launch-video{display:block;width:100%;max-height:260px;aspect-ratio:16/9;object-fit:contain;background:#062f28}
+.launch-note{margin:8px 0 0;color:#71857c;font-size:9px;line-height:1.6}
+@media(max-width:620px){.new-launch{padding:11px 12px;margin-bottom:13px}.launch-mark{width:37px;height:37px;flex-basis:37px;font-size:18px}.launch-copy{font-size:10px}.launch-cta{padding:8px 11px;font-size:10px}}
+@media(prefers-color-scheme:dark){.new-launch{background:linear-gradient(120deg,#102a22,#0b211a);border-color:rgba(217,188,106,.3)}.launch-heading{color:#d8eee2}.launch-copy,.launch-note{color:#a2b8ac}.launch-pill{background:#173d30;color:#d3e9dc}.launch-video-toggle{background:#17352a;border-color:#2a4a3b;color:#d3e9dc}}
+
 </style>
 </head>
 <body>
@@ -111,6 +133,31 @@ footer b{display:block;font-size:13px;color:var(--forest)}footer p{margin-top:4p
       <b>إطلاق نظام بوت رسمي في تليقرام — اضغط هنا</b>
       <i aria-hidden="true">←</i>
     </a>
+
+
+    <section class="new-launch" aria-labelledby="launchTitle">
+      <div class="launch-row">
+        <div class="launch-mark" aria-hidden="true">✦</div>
+        <div class="launch-content">
+          <div class="launch-top"><span class="launch-pill">جديد</span><span class="launch-kicker">تجربة مطوّرة وإمكانات أوسع</span></div>
+          <h2 class="launch-heading" id="launchTitle">تعرّف على منصة التوثيق الذكي بحلّتها الجديدة</h2>
+          <p class="launch-copy">بوابتك الحالية مستمرة، وندعوك لاكتشاف خدماتنا وتجربتنا الجديدة.</p>
+        </div>
+      </div>
+      <div class="launch-actions">
+        <a class="launch-cta" href="https://edutechdevsa.github.io/Tawtheeq-Edu/" target="_blank" rel="noopener noreferrer">اكتشف المنصة الجديدة <span aria-hidden="true">←</span></a>
+        <button class="launch-video-toggle" type="button" aria-expanded="false" aria-controls="launchVideoPanel" onclick="(function(b){var p=document.getElementById('launchVideoPanel');var open=p.hidden;b.setAttribute('aria-expanded',String(open));b.textContent=open?'إخفاء الفيديو':'شاهد الفيديو التعريفي';p.hidden=!open;})(this)">شاهد الفيديو التعريفي</button>
+      </div>
+      <div class="launch-video-panel" id="launchVideoPanel" hidden>
+        <div class="launch-video-wrap">
+          <video class="launch-video" controls playsinline preload="none" poster="launch-poster.jpg" aria-label="الفيديو التعريفي بالمنصة الجديدة">
+            <source src="launch-video.mp4" type="video/mp4">
+            عذرًا، متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+        </div>
+      </div>
+      <p class="launch-note">خدمات هذه البوابة وروابطها مستمرة ومتاحة كالمعتاد.</p>
+    </section>
 
 
     <section class="login">
